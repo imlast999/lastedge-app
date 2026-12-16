@@ -1,7 +1,7 @@
 # LastEdge App — Installation Guide
 
 > **Module:** `LastEdge App`  
-> **Requirements:** Python 3.10+ (Node.js 18+ for Mobile App)  
+> **Requirements:** Python 3.10+
 
 ---
 

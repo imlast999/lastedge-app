@@ -1068,9 +1068,9 @@ class TelegramAdapter:
             if cq_id:
                 user_lang_code = str(cq.get("from", {}).get("language_code", "en")).lower()
                 toast_msg = (
-                    "🔒 Bot privado. Contacta a @imlast999 para acceso VIP."
+                    "🔒 Bot privado. Acceso restringido."
                     if user_lang_code.startswith("es")
-                    else "🔒 Private bot. Contact @imlast999 for VIP access."
+                    else "🔒 Private bot. Restricted access."
                 )
                 await self._answer_callback_query(session, cq_id, toast_msg)
             return
@@ -1481,33 +1481,17 @@ class TelegramAdapter:
                     "🔒 *LASTEDGE BOT · SISTEMA PRIVADO*\n"
                     "━━━━━━━━━━━━━━━━━━\n"
                     "Este bot está reservado a la gestión y ejecución institucional del motor algorítmico LastEdge.\n\n"
-                    "Para seguir las operaciones en vivo, acceder al análisis cuantitativo o unirte a la comunidad VIP:\n\n"
-                    "• *Diario de trading:* [@LastEdgeJournal](https://t.me/LastEdgeJournal)\n"
-                    "• *Canal VIP de Señales:* Contacta a [@imlast999](https://t.me/imlast999) para adquirir tu acceso."
+                    "Acceso no autorizado."
                 )
-                btn_journal = "📢 Trading Journal"
-                btn_vip = "💎 Adquirir Acceso VIP"
             else:
                 unauth_text = (
                     "🔒 *LASTEDGE BOT · PRIVATE SYSTEM*\n"
                     "━━━━━━━━━━━━━━━━━━\n"
                     "This bot is strictly reserved for the institutional execution of the LastEdge algorithmic engine.\n\n"
-                    "To track live performance, view quantitative signals, or join the VIP community:\n\n"
-                    "• *Trading Journal:* [@LastEdgeJournal](https://t.me/LastEdgeJournal)\n"
-                    "• *Live VIP Signals:* Contact [@imlast999](https://t.me/imlast999) to purchase access."
+                    "Unauthorized access."
                 )
-                btn_journal = "📢 Trading Journal"
-                btn_vip = "💎 Get VIP Signals Access"
 
-            markup = {
-                "inline_keyboard": [
-                    [
-                        {"text": btn_journal, "url": "https://t.me/LastEdgeJournal"},
-                        {"text": btn_vip, "url": "https://t.me/imlast999"}
-                    ]
-                ]
-            }
-            await self._send_response(session, chat_id, unauth_text, reply_markup=markup)
+            await self._send_response(session, chat_id, unauth_text)
             return
 
         lang = self.get_lang(chat_id)

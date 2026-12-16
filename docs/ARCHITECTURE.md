@@ -50,6 +50,3 @@
 ### 2.3 Messaging Adapters
 - **`services/telegram_adapter.py`**: Long-polling asynchronous Telegram Bot adapter.
 - **`services/commands_refactored.py`**: Discord Slash Command adapter.
-
-### 2.4 Mobile Application (`mobile-app/`)
-- React Native / Expo application with tab navigation (`trades`, `lab`, `settings`).

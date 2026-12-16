@@ -59,7 +59,6 @@ The Android/iOS mobile client is **closed-source** (not included in the public r
 
 - **Download:** **[LastEdge on Google Play](https://play.google.com/store/apps/details?id=com.lastedge.app)**.
 - **Connect to your node:** run this gateway on your PC/VPS (over Tailscale / private mesh, never exposed openly without auth) and enter your server URL + `DASHBOARD_PIN` (or `DASHBOARD_API_TOKEN`) inside the app.
-- Connection & setup guide: [`docs/MOBILE.md`](docs/MOBILE.md).
 
 ---
 
