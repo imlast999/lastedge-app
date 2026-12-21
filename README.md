@@ -29,7 +29,8 @@ Web Dashboard Bento Grid (`:8080`) • Mobile REST Gateway • Telegram & Discor
 
 ## 1. Overview & Key Capabilities
 
-- **Web Dashboard (Bento Grid)** (`dashboard/`, served by `services/dashboard_server.py` on `:8080`): equity, positions, signals, risk metrics, and a **view-only** Lab tab (research tracker).
+- **Web Dashboard (Bento Grid)** (`dashboard/`, served by `services/dashboard_server.py` on `:8080`): equity, positions, signals, risk metrics, multi-account stack switching, and a **view-only** Lab tab (research tracker).
+- **Multi-Account Stack Switching**: `GET /api/stacks` lists configured engine stacks (`MT5 #1`, `cTrader #1`, ...) from `TRADING_ENGINE_STACKS`, and the `X-LastEdge-Stack` header scopes `/api/*` requests from both the Web Dashboard and the official Mobile App.
 - **Mobile API Gateway**: exposes `/api/*` for the official Google Play app. Every `/api/*` route requires a PIN session token (or static `DASHBOARD_API_TOKEN`) except health, version, and auth endpoints.
 - **Bot Adapters** (`services/bot_manager.py`): Telegram polling (`services/telegram_adapter.py`) and Discord slash commands (`services/commands_refactored.py`), controlled by `ACTIVATE_TELEGRAM_BOT` / `ACTIVATE_DISCORD_BOT` switches with fail-closed user/role allow-lists.
 - **Visual Technical Chart Engine** (`services/chart_helper.py`, `services/charts.py`): dark-mode candle charts with EMA overlays and on-demand `/chart_<ticket>` triggers.
@@ -92,6 +93,7 @@ Key variables (`.env.example`; full reference in [`docs/CONFIGURATION.md`](docs/
 | :--- | :--- | :--- |
 | `APP_HOST` / `APP_PORT` | `127.0.0.1` / `8080` | Bind address and port of dashboard + gateway |
 | `TRADING_ENGINE_URL` / `STRATEGY_LAB_URL` | `http://localhost:8081` / `:8082` | Backends |
+| `TRADING_ENGINE_STACKS` | *(falls back to `default=TRADING_ENGINE_URL`)* | Optional multi-account engine map (`name=url,name2=url2` or JSON dict) exposed via `GET /api/stacks` and selected via `X-LastEdge-Stack` |
 | `SIX_PILLARS_RESULTS_DIRS` | every `../lab/backtest_results/six_pillars*` | Real result files used when Lab is offline |
 | `DASHBOARD_PIN` | *(none)* | Login PIN; unset = login disabled |
 | `DASHBOARD_API_TOKEN` | *(none)* | Optional static token (min 16 chars) for automation / mobile |
@@ -107,7 +109,7 @@ Key variables (`.env.example`; full reference in [`docs/CONFIGURATION.md`](docs/
 python -m pytest -q
 ```
 
-See [`docs/TESTING.md`](docs/TESTING.md) and [`docs/README.md`](docs/README.md).
+See [`docs/DASHBOARD.md`](docs/DASHBOARD.md), [`docs/API.md`](docs/API.md), and [`docs/TESTING.md`](docs/TESTING.md).
 
 ```text
 app/
